@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  --color-dark: #0a0a0a; /* Premium deep black */
+  --color-darker: #050505;
+  --color-card: rgba(20, 20, 20, 0.6);
+  --color-card-border: rgba(255, 255, 255, 0.08);
+  --color-accent: #3b82f6; /* Blue glow */
+  --color-accent-soft: rgba(59, 130, 246, 0.2);
+  --color-accent-secondary: #8b5cf6; /* Purple glow */
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-dark text-white font-sans antialiased overflow-x-hidden selection:bg-accent selection:text-white;
+  }
+}
+
+/* Glassmorphism utility */
+.glass {
+  @apply bg-card backdrop-blur-xl border border-card-border;
+}
+
+/* Base custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-darker);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Lenis Recommended CSS */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Perspective Grid System */
+.perspective-grid-wrapper {
+  perspective: 300px;
+  transform-style: preserve-3d;
+}
+
+.perspective-grid-canvas {
+  background-image: 
+    linear-gradient(to right, var(--grid-color, rgba(34, 197, 94, 0.1)) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-color, rgba(34, 197, 94, 0.1)) 1px, transparent 1px);
+  background-size: 35px 35px;
+  width: 200%;
+  height: 200%;
+  position: absolute;
+  left: -50%;
+}
+
+.perspective-grid-top {
+  transform: rotateX(60deg) translateY(-25%);
+  top: 0;
+  transform-origin: top center;
+}
+
+.perspective-grid-bottom {
+  transform: rotateX(-60deg) translateY(25%);
+  bottom: 0;
+  transform-origin: bottom center;
+}
+
+.perspective-grid-fade {
+  @apply absolute inset-0 bg-gradient-to-b from-dark via-transparent to-dark opacity-60;
+}
+
+/* Premium Section Background Patterns */
+.dot-grid-bg {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Floating Tag / Pill UI */
+.pill-hover-glow:hover {
+  box-shadow: 0 0 15px var(--pill-glow, rgba(59, 130, 246, 0.3));
+  border-color: var(--pill-glow, rgba(59, 130, 246, 0.5));
+}
+
+.blur-overlay {
+  backdrop-filter: blur(8px);
+  mask-image: linear-gradient(to bottom, black, transparent);
+}

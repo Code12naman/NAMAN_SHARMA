@@ -1,0 +1,68 @@
+.parallax {
+  position: relative;
+  overflow: hidden;
+  line-height: normal;
+  display: flex;
+  align-items: center;
+}
+
+.scroller {
+  display: flex;
+  white-space: nowrap;
+  text-align: center;
+  font-family: inherit; /* Use the project's premium typography */
+  font-weight: 900;
+  letter-spacing: 0.1em; /* tracking-wide */
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.scroller span {
+  flex-shrink: 0;
+  padding-right: 0.25em; /* Small space between repeats */
+}
+
+/* Edge Fade Masking */
+.scroll-velocity-wrapper {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 15%,
+    black 85%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 15%,
+    black 85%,
+    transparent
+  );
+  pointer-events: none; /* Let clicks pass through to main content */
+}
+
+/* Responsive Font Sizes */
+.custom-scroll-text {
+  font-size: min(10vw, 8rem);
+  opacity: 0.15;
+  filter: blur(2px);
+  /* Slight gradient text effect */
+  background: linear-gradient(135deg, rgba(255,255,255,1) 0%, rgba(139, 92, 246, 0.5) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: all 0.5s ease;
+}
+
+/* Interaction: Slow down on hover (if container is hovered) */
+.scroll-velocity-wrapper:hover .custom-scroll-text {
+  opacity: 0.25;
+  filter: blur(1px);
+}
+
+@media (max-width: 768px) {
+  .custom-scroll-text {
+    font-size: 2.5rem;
+    letter-spacing: 0.05em;
+  }
+}
